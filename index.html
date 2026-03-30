@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protected Downloads</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #87c8ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            font-size: 18px;
+        }
+        .container {
+            background: #87c8ff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.4);
+            width: 90%; max-width: 450px;
+            text-align: center;
+            color: #66a3ff;
+            border: 3px solid #87c8ff;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #66a3ff;
+            color: #000000;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(102,163,255,0.8);
+        }
+        .hidden { display: none; }
+        .downloads {
+            padding: 20px;
+        }
+        a {
+            display: block;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+        }
+        h2 { color: #000000; }
+@media (min-width: 768px) {
+        body {
+            padding: 40px;
+        }
+        .container {
+            padding: 40px;
+            font-size: 20px;
+        }
+        button {
+            font-size: 22px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="login" class="container">
+    <h2>Beb, password ng kir anniversary bos yg</h2>
+    <p style="font-size: 14px; color: #000000; margin-top: -5px;">Example: bd b, 29102008</p>
+    <input type="password" id="passwordInput" placeholder="Password" />
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error" style="color:red; display:none;">Wrong password</p>
+</div>
+
+<div id="downloads" class="container hidden">
+    <h2>Downloads</h2>
+
+    <p style="color:#000; margin-bottom:5px;">Merl video nis hx o dg tha teii hx</p>
+    <video src="video1.mp4" controls style="width:100%; margin-bottom:20px; border-radius:10px;"></video>
+
+    <p style="color:#000; margin-bottom:5px;">Nis ber o min jir b</p>
+    <img src="picture1.jpg" style="width:100%; margin-bottom:20px; border-radius:10px;" />
+
+    <p style="color:#000; margin-bottom:5px;">Video nis for o, Muoyheang</p>
+    <video src="video2.mp4" controls style="width:100%; margin-bottom:20px; border-radius:10px;"></video>
+
+    <p style="color:#000; margin-bottom:5px;">Ber arch o oy pa mak b merl video nis pg</p>
+    <video src="video3.mp4" controls style="width:100%; margin-bottom:20px; border-radius:10px;"></video>
+</div>
+
+<script>
+    function checkPassword() {
+        const correctPassword = "17092025";
+        const input = document.getElementById("passwordInput").value;
+        if (input === correctPassword) {
+            document.getElementById("login").classList.add("hidden");
+            document.getElementById("downloads").classList.remove("hidden");
+        } else {
+            document.getElementById("error").style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
